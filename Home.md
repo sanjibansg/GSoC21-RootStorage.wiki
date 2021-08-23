@@ -42,7 +42,8 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
 - **Link to Blog article:** 
   https://blog.sanjiban.ml/root-project-introducing-sofie  
 - **Description**
-   RModel is the primary class defined in SOFIE for storing the configuration and weights of    a trained deep learning model, and ROperator is the abstract base class from which various    operators are derived. Following ONNX standards, the ROperators are responsible for generating specific inference codes to operate on input tensors and provide the outputs as per attributes provided. It was required to make the RModel class serializable so that it can be saved in `.root` format. 
+   RModel is the primary class defined in SOFIE for storing the configuration and weights of a trained deep learning model, and ROperator is the abstract base class from which various operators are derived. Following ONNX standards, the ROperators are responsible for generating specific inference codes to operate on input tensors and provide the outputs as per the attributes provided. It was required to make the RModel class serializable so that it can be saved in `.root` format.   
+
 - #### Progress
    - [x] Modifying the Data Structures
       - [x] Modifying struct InitializedTensor
@@ -51,8 +52,9 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
     - [x] Adding the Custom Streamer to RModel
     - [x] Tests
        - [x] Emit Files for generating header files
-       - [x] Tests for Parser
-- **Interface**
+       - [x] Tests for Parser  
+
+- **Interface**  
   ```
   //Writing ROOT File
   TFile file("model.root","CREATE");
@@ -72,9 +74,11 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
 
 ### 2. Keras Parser for RModel [PR#8430](https://github.com/root-project/root/pull/8430)  
 - **Link to blog article**
-   https://blog.sanjiban.ml/root-project-keras-parser-for-sofie  
+   https://blog.sanjiban.ml/root-project-keras-parser-for-sofie   
+
 - **Description**
-  Converter for Keras `.h5` models was required for translating a Keras Sequential API and   Functional API model into a RModel object for the subsequent generation of inference code. 
+  Converter for Keras `.h5` models was required for translating a Keras Sequential API and   Functional API model into a RModel object for the subsequent generation of inference code.   
+
 - **Progress**
    - [x] Restructured SOFIE to avoid dependency conflicts between different Python libraries
    - [x] Parser function for extracting the model information and weights and instantiate a RModel Object
@@ -91,7 +95,6 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
         - [x] Tests for Parser
      - [x] Tutorials
   
-  
 - **Interface**
   ```
   //Parser returns a RModel object
@@ -105,9 +108,10 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
 
 ### 3. PyTorch Parser for RModel  [PR#8684](https://github.com/root-project/root/pull/8684)
 - **Link to Blog Article**
-  https://blog.sanjiban.ml/root-project-pytorch-parser-for-sofie
+  https://blog.sanjiban.ml/root-project-pytorch-parser-for-sofie  
+
 - **Description**
-  Converters for PyTorch `.pt` models saved using TorchScript, were required to be parsed into a RModel object for the subsequent generation of inference code. The developed functionality required the shape of the input tensor and its data type. If not specified, the data type is by default `Float`, but the shapes vector is a mandatory parameter.
+  Converters for PyTorch `.pt` models saved using TorchScript, were required to be parsed into a RModel object for the subsequent generation of inference code. The developed functionality required the shape of the input tensor and its data type. If not specified, the data type is by default `Float`, but the shapes vector is a mandatory parameter.  
   
 - **Progress**
   - [x] Parser function for extracting the model information and weights and instantiate a RModel Object
@@ -160,7 +164,7 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
 |Root Storage of BDT | [#8873](https://github.com/root-project/root/pull/8873)| <img src="https://img.shields.io/badge/PR-Drafted-grey?style=for-the-badge&logo=appveyor">  |  
 
 
-After implementing the Expected deliverables, I started working on the development of the Root-Storage of BDT. The implementation required developing a class that will be the primary data structure for holding model configuration & weights, and will be serializable into the `.root` file. Also, a Parse function was required for translating a BDT model, trained in TMVA and saved in the `.xml` file. And lastly, a Mapping interface to  TMVA Tree Inference for generating inference code. The developed class was initially implemented by  [Jonas Rembser](https://github.com/guitargeek)(https://github.com/guitargeek/tmva-to-xgboost/), and modifications were done by me.
+After implementing the Expected deliverables, I started working on the development of the Root-Storage of BDT. The implementation required developing a class that will be the primary data structure for holding model configuration & weights and will be serializable into the `.root` file. Also, a Parse function was required for translating a BDT model, trained in TMVA and saved in the `.xml` file. And lastly, a Mapping interface to  TMVA Tree Inference for generating inference code. The developed class was initially implemented by  [Jonas Rembser](https://github.com/guitargeek) (https://github.com/guitargeek/tmva-to-xgboost/), and modifications were done by me.
   
 <br>
 
@@ -169,7 +173,7 @@ After implementing the Expected deliverables, I started working on the developme
 - Contribute to ROOT & TMVA for implementing, improving, and debugging code.
 - Development of Root Storage of BDT
   - Develop the mapping interface for inference code generation from class RootStorage::BDT
-  - Researching on conversion of scikit-learn based BDT models to class RootStorage::BDT for subsequent inference
+  - Researching on the conversion of scikit-learn based BDT models to class RootStorage::BDT for subsequent inference
   - Adding tests & tutorials
 - Development of ROperators
   - Implementing classes for various ROperators for ONNX & ONNX-ml
@@ -178,4 +182,9 @@ After implementing the Expected deliverables, I started working on the developme
   <br>
   
 ## Conclusion
-Planned goals of the project were successfully implemented. Currently being in experimental stage, SOFIE holds massive development and effective applications towards the inference of deep learning models in TMVA
+Planned goals of the project were successfully implemented. Currently, in the experimental stage, SOFIE requires continuous development and holds effective applications on the inference of deep learning models. I wish to contribute to the project in the future in implementing functionalities, improving features, and debugging issues. I had an in-depth understanding of the Root-Project and its applications in High-Energy Physics. While working on the project, I faced numerous challenges but learned the way to tackle them. In the due course, I did learn about a lot of tools, methods, and concepts for developing robust applications. It was a dream to work with the people from the largest Particle Physics Facility in the world, and I am blessed to receive the opportunity and guidance from them, and sincerely wish to receive the chance to work with them again.
+
+<br>
+
+## Acknowledgement
+First of all, I convey my thanks to Google for organizing this event of massive learning, networking, and experiencing the development of open-source software. I am highly grateful to my mentors Lorenzo Moneta, Sitong An, Anirudh Dagar, and CERN-HSF to provide me the opportunity to work on the project, and for all the guidance and help they have been providing. I am also thankful to TMVA Team member Omar Andres Zapata Mesa for his help and support in implementing and debugging the functionalities. Lastly, I thank all the student developers to make this program successful, my friends and seniors for their continuous help and support, and my Parents for their belief, guidance, and support in all my endeavors. 
