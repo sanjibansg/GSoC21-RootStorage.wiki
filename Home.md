@@ -3,7 +3,7 @@
 <img src="https://i.ibb.co/zHxbGRG/Copy-of-Copy-of-Untitled-4.png" alt="GSoC'21 with CERN-HSF" border="0">  
 <br>
 <br>  
-Following is the <b>Google Summer of Code 2021 Project Report</b> on Project <b>Root Storage of Deep Learning Models in TMVA</b> conducted under <b>CERN-HSF</b>.
+Following is the <b>Google Summer of Code 2021 Final Report</b> on Project <b>Root Storage of Deep Learning Models in TMVA</b> conducted under <b>CERN-HSF</b>.
 
 ## Project Details
 | <!-- -->    | <!-- -->    |
@@ -145,12 +145,21 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
   PyTorch::ConvertToRoot(“trained_model_dense.pt”,inputShape);
   ```
 ### 4. Tests & Tutorials
-   - Tests were built on Google's GTest Framework. Python Scripts were developed which were run by the C-Python API to generate models and save them. Then these models were parsed and the correctness of the Parsers were validated by comparing the outputs from the generated inference code and the saved models when called on the same input tensors.
+   - Tests were built on Google's GTest Framework. Python Scripts were developed which were run by the C-Python API to generate models and save them. Then these models were parsed and the correctness of the Parsers was validated by comparing the outputs from the generated inference code and the saved models when called on the same input tensors.
    - Simple Tutorials were built ([PR#8874](https://github.com/root-project/root/pull/8874)) for showcasing use cases of the Parsers, generation of inference code, and usage of functions defined in RModel class.
-  
-    
-	  <br>
 
+### 5. Extras
+After implementing the Expected deliverables, I started working on the development of the Root-Storage of BDT. The implementation required developing a class that will be the primary data structure for holding model configuration & weights and will be serializable into the `.root` file. Also, a Parse function was required for translating a BDT model which was trained in TMVA and saved in the `.xml` file. And lastly, a Mapping interface to  TMVA Tree Inference for generating inference code. The developed class was initially implemented by  [Jonas Rembser](https://github.com/guitargeek) (https://github.com/guitargeek/tmva-to-xgboost/), and modifications were done by me.
+   
+- **Interface**
+    ```
+   //Parser loads the BDT model from .xml to RootStorage::BDT Object
+   TMVA::Experimental::RootStorage::BDT model;
+   model.Parse("TMVA_CNN_Classification_BDT.weights.xml",usePurity);
+    ```
+
+
+<br>
 
 ## Contributions
 | Pull Request| PR Number | Status     |
@@ -162,9 +171,6 @@ The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which 
 |PyTorch Converter TMVA |[#8684](https://github.com/root-project/root/pull/8684) |  <img src="https://img.shields.io/badge/PR-Ready%20for%20Review-green?style=for-the-badge&logo=appveyor"> |
 |Tutorials for RModel Parsers | [#8874](https://github.com/root-project/root/pull/8874) | <img src="https://img.shields.io/badge/PR-Drafted-grey?style=for-the-badge&logo=appveyor"> |
 |Root Storage of BDT | [#8873](https://github.com/root-project/root/pull/8873)| <img src="https://img.shields.io/badge/PR-Drafted-grey?style=for-the-badge&logo=appveyor">  |  
-
-
-After implementing the Expected deliverables, I started working on the development of the Root-Storage of BDT. The implementation required developing a class that will be the primary data structure for holding model configuration & weights and will be serializable into the `.root` file. Also, a Parse function was required for translating a BDT model, trained in TMVA and saved in the `.xml` file. And lastly, a Mapping interface to  TMVA Tree Inference for generating inference code. The developed class was initially implemented by  [Jonas Rembser](https://github.com/guitargeek) (https://github.com/guitargeek/tmva-to-xgboost/), and modifications were done by me.
   
 <br>
 
