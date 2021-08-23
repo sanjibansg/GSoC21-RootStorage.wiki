@@ -153,8 +153,9 @@ After implementing the Expected deliverables, I started working on the developme
    
 - **Interface**
     ```
-   //Parser loads the BDT model from .xml to RootStorage::BDT Object
+   //Parser loads the BDT model from .xml to RootStorage::BDT object
    TMVA::Experimental::RootStorage::BDT model;
+   bool usePurity = true;
    model.Parse("TMVA_CNN_Classification_BDT.weights.xml",usePurity);
     ```
 
