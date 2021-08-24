@@ -17,12 +17,12 @@ Following is the <b>Google Summer of Code 2021 Final Report</b> on Project <b>Ro
 |  **Documentation Blog** | https://blog.sanjiban.ml/series/gsoc |
 
 ## Table of Contents
-* [About Project](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/_edit#about-project)
-* [Implementations](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/_edit#implementations)
-* [Contributions](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/_edit#contributions)
-* [Future Plan](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/_edit#future-plan)
-* [Conclusion](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/_edit#conclusion)
-* [Acknowledgement]()
+* [About Project](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/#about-project)
+* [Implementations](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/#implementations)
+* [Contributions](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/#contributions)
+* [Future Plan](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/#future-plan)
+* [Conclusion](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/#conclusion)
+* [Acknowledgement](https://github.com/sanjibansg/Root-Storage/wiki/Home-%7C-Project-Report/#acknowledgement)
 
 ## About Project
 The Toolkit for Multivariate Data Analysis (TMVA) is a sub-module of ROOT which provides a machine learning environment for conducting the training, testing, and evaluation of various multivariate methods especially used in High-energy Physics. Recently, the TMVA team introduced <b>SOFIE</b> (<i> System for Fast Inference code Emit</i>) which facilitates its own intermediate representation of deep learning models following the ONNX standards. To facilitate the usage, storage, and exchange of these models, this project aimed at developing the storage functionality of Deep Learning models in the `.root` format, popular in the High Energy Physics community.
